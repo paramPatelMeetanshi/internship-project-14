@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Outfit:wght@100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap');
+
+:root {
+    --font-newsreader: 'Newsreader', serif;
+    --font-outfit: 'Outfit', sans-serif;
+    --font-redhat: 'Red Hat Display', sans-serif;
+    --primary-brown: rgb(125 84 73);
+}
+
+body {
+    font-family: var(--font-outfit);
+    background-color: #ffffff;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+}
+
+.font-newsreader {
+    font-family: var(--font-newsreader);
+}
+
+.font-redhat {
+    font-family: var(--font-redhat);
+}
+
+/* Custom styles for the navbar */
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: currentColor;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
