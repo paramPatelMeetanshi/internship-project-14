@@ -101,11 +101,11 @@ class ProductController extends Controller
             'vendor'             => 'nullable|string|max:255',
             'product_type'       => 'nullable|string|max:255',
             'sku'                => 'nullable|string|max:50',
-            'requires_shipping'  => 'boolean',
-            'available'          => 'boolean',
+            'requires_shipping'  => 'nullable|boolean',
+            'available'          => 'nullable|boolean',
             'price'              => 'nullable|numeric',
             'compare_at_price'   => 'nullable|numeric',
-            'grams'              => 'integer',
+            'grams'              => 'nullable|integer',
             'tags'               => 'nullable|string',
             'published_at'       => 'nullable|date',
             // NEW IMAGES
@@ -120,6 +120,7 @@ class ProductController extends Controller
         if ($request->filled('title')) {
             $validated['handle'] = Str::slug($request->title);
         }
+        $validated['grams'] = $validated['grams'] ?? 0;
 
         $product->update($validated);
 
