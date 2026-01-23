@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Web\ProductController;
+use App\Http\Controllers\Web\CollectionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -8,3 +9,4 @@ Route::get('/', function () {
 });
 
 Route::resource('products', ProductController::class);
+Route::resource('collections', CollectionController::class);
