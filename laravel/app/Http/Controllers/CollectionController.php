@@ -41,9 +41,9 @@ class CollectionController extends Controller
         $validated['external_id'] = now()->format('ymdHis') . rand(100, 999);
         $validated['handle'] = Str::slug($validated['title']);
 
-        if ($request->has('image')) {
+        if ($request->has('images')) {
 
-            $image = $request->file('image');
+            $image = $request->file('images');
             $originalName = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
             $extension = $image->getClientOriginalExtension();
             $safeName = Str::slug($originalName);
@@ -52,7 +52,7 @@ class CollectionController extends Controller
 
             $image->move(public_path('uploads/collection_images'), $filename);
             
-            $validated['images'] = url('uploads/collection_images/' . $filename);
+            $validated['images'] = 'uploads/collection_images/' . $filename;
         }
         
         $collection = Collection::create($validated);
@@ -94,7 +94,7 @@ class CollectionController extends Controller
             $validated['handle'] = Str::slug($request->title);
         }
 
-        if ($request->hasFile('image')) {
+        if ($request->hasFile('images')) {
 
             if ($collection->images) {
                 // Delete old image
@@ -108,7 +108,7 @@ class CollectionController extends Controller
             }
 
             // Upload new image
-            $image = $request->file('image');
+            $image = $request->file('images');
             $originalName = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
             $extension = $image->getClientOriginalExtension();
 
@@ -118,7 +118,7 @@ class CollectionController extends Controller
 
             $image->move(public_path('uploads/collection_images'), $filename);
             
-            $validated['images'] = url('uploads/collection_images/' . $filename);
+            $validated['images'] = 'uploads/collection_images/' . $filename;
         }
         
         $collection->update($validated);
